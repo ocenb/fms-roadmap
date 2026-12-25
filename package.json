@@ -1,0 +1,19 @@
+{
+  "name": "fms-roadmap",
+  "version": "1.0.0",
+  "description": "Personal roadmap advisor for foreign citizens (Topic 2: Dactyloscopy and Photographing)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "start": "node dist/main.js",
+    "test": "tsc -p tsconfig.test.json && node --test dist-tests/tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
