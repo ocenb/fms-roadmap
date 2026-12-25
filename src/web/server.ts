@@ -192,13 +192,7 @@ export function createAppServer(
           deadlineDate: formatIsoDate(item.getDeadlineDate()),
         }));
 
-        sendJson(res, 200, {
-          items,
-          notice:
-            items.length === 0
-              ? 'Для указанных сведений анкеты обязательные пункты дорожной карты отсутствуют.'
-              : null,
-        });
+        sendJson(res, 200, { items });
         return;
       }
 

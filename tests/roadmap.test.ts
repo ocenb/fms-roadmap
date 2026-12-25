@@ -441,16 +441,30 @@ describe('HTTP adapter end-to-end', () => {
       assert.equal(qJson.questionnaire.entryPurpose, 'LABOR');
       assert.equal(qJson.questionnaire.stayDurationDays, 60);
 
-      // GET roadmap returns 1 item with deadline 2026-12-31
+      // GET roadmap returns 1 item with deadline 2026-12-31 (pure { items } contract)
       const getR = await fetch(`${base}/api/roadmap`);
       assert.equal(getR.status, 200);
       const rJson = (await getR.json()) as {
         items: Array<{ deadlineDate: string; whatToReceive: string }>;
-        notice: string | null;
       };
+      assert.deepEqual(Object.keys(rJson), ['items']);
       assert.equal(rJson.items.length, 1);
       assert.equal(rJson.items[0]!.deadlineDate, '2026-12-31');
-      assert.equal(rJson.notice, null);
+
+      // Empty roadmap (2a) returns HTTP 200 with pure { items: [] }
+      await fetch(`${base}/api/questionnaire`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          entryDate: '2026-12-01',
+          entryPurpose: 'OTHER',
+          stayDurationDays: '90',
+          hasPreviousProcedures: false,
+        }),
+      });
+      const emptyR = await fetch(`${base}/api/roadmap`);
+      assert.equal(emptyR.status, 200);
+      assert.deepEqual(await emptyR.json(), { items: [] });
     } finally {
       await new Promise<void>((resolveClose) => server.close(() => resolveClose()));
     }
